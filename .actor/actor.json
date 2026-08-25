@@ -1,13 +1,13 @@
 {
   "actorSpecification": 1,
-  "name": "sarkarijobdesk-scraper",
-  "title": "SarkariJobDesk Scraper - Indian Government Jobs for AI Agents & ChatGPT",
+  "name": "sarkari-jobs-scraper",
+  "title": "SarkariJobDesk - Indian Govt Jobs AI Scraper",
   "description": "Extract Indian government jobs (Sarkari Naukri) from SarkariJobDesk.com: UPSC, SSC, Railway, Banking, Police vacancies with salaries, deadlines & eligibility. Perfect for Claude MCP, ChatGPT plugins, AI automation & job aggregators.",
   "version": "0.1",
   "buildTag": "latest",
   "dockerfile": "./Dockerfile",
   "readme": "./README.md",
-  "input": "./.actor/input_schema.json",
+  "input": "./INPUT_SCHEMA.json",
   "storages": {
     "dataset": {
       "actorSpecification": 1,
