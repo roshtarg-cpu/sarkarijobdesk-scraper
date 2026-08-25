@@ -1,0 +1,103 @@
+{
+  "title": "SarkariJobDesk Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "category": {
+      "type": "string",
+      "title": "Job Category",
+      "description": "Filter jobs by government department/category",
+      "prefill": "railway",
+      "editor": "select",
+      "enum": [
+        "latest-jobs",
+        "upsc",
+        "ssc",
+        "railway",
+        "ibps",
+        "police-vacancy",
+        "tet",
+        "uppscall",
+        "bpsc",
+        "rpsc",
+        "upsssc",
+        "delhi-dssb",
+        "hssc",
+        "coast-guard",
+        "navy",
+        "force",
+        "results",
+        "admit-card",
+        "answer-key",
+        "syllabus",
+        "admission"
+      ],
+      "enumTitles": [
+        "Latest Jobs (All)",
+        "UPSC - Union Public Service Commission",
+        "SSC - Staff Selection Commission",
+        "Railway - Indian Railways",
+        "IBPS - Banking Recruitment",
+        "Police & Force Vacancies",
+        "TET - Teacher Eligibility Test",
+        "UPPSC - UP Public Service Commission",
+        "BPSC - Bihar Public Service Commission",
+        "RPSC - Rajasthan Public Service Commission",
+        "UPSSSC - UP Subordinate Services",
+        "Delhi DSSB",
+        "HSSC - Haryana Staff Selection",
+        "Coast Guard",
+        "Indian Navy",
+        "Paramilitary Forces",
+        "Exam Results",
+        "Admit Card Downloads",
+        "Answer Keys",
+        "Exam Syllabus",
+        "University Admissions"
+      ]
+    },
+    "searchQuery": {
+      "type": "string",
+      "title": "Search Keywords",
+      "description": "Search for specific job titles or keywords (optional)",
+      "prefill": "clerk",
+      "editor": "textfield"
+    },
+    "includeDetails": {
+      "type": "boolean",
+      "title": "Extract Full Details",
+      "description": "Extract complete job details (vacancies, age limit, salary, fees, etc.)",
+      "prefill": true,
+      "editor": "checkbox"
+    },
+    "sortBy": {
+      "type": "string",
+      "title": "Sort Results By",
+      "description": "Order of results",
+      "prefill": "latest",
+      "editor": "select",
+      "enum": ["latest", "deadline"],
+      "enumTitles": ["Latest First", "Deadline Approaching"]
+    },
+    "maxResults": {
+      "type": "integer",
+      "title": "Maximum Results",
+      "description": "Maximum number of jobs to scrape",
+      "default": 50,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    },
+    "proxyConfiguration": {
+      "type": "object",
+      "title": "Proxy Configuration",
+      "description": "Apify proxy settings (usually not needed for this site)",
+      "prefill": {
+        "useApifyProxy": false
+      },
+      "editor": "proxy"
+    }
+  },
+  "required": ["maxResults"]
+}

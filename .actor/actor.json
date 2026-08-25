@@ -1,0 +1,131 @@
+{
+  "actorSpecification": 1,
+  "name": "sarkarijobdesk-scraper",
+  "title": "SarkariJobDesk Scraper - Indian Government Jobs for AI Agents & ChatGPT",
+  "description": "Extract Indian government jobs (Sarkari Naukri) from SarkariJobDesk.com: UPSC, SSC, Railway, Banking, Police vacancies with salaries, deadlines & eligibility. Perfect for Claude MCP, ChatGPT plugins, AI automation & job aggregators.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md",
+  "input": "./.actor/input_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "SarkariJobDesk Government Jobs",
+      "description": "Indian government job listings from SarkariJobDesk with complete details",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "jobTitle",
+              "postName",
+              "organization",
+              "totalPosts",
+              "category",
+              "lastDate",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "jobTitle": {
+                "label": "Job Title",
+                "format": "text"
+              },
+              "postName": {
+                "label": "Post Name",
+                "format": "text"
+              },
+              "organization": {
+                "label": "Organization",
+                "format": "text"
+              },
+              "totalPosts": {
+                "label": "Vacancies",
+                "format": "text"
+              },
+              "category": {
+                "label": "Category",
+                "format": "text"
+              },
+              "lastDate": {
+                "label": "Application Deadline",
+                "format": "text"
+              },
+              "url": {
+                "label": "Job URL",
+                "format": "link"
+              }
+            }
+          }
+        }
+      },
+      "fields": {
+        "jobTitle": {
+          "type": "string",
+          "title": "Job Title",
+          "description": "Full job/recruitment notification title"
+        },
+        "postName": {
+          "type": "string",
+          "title": "Post Name",
+          "description": "Position/post name"
+        },
+        "organization": {
+          "type": "string",
+          "title": "Organization",
+          "description": "Recruiting organization or department"
+        },
+        "totalPosts": {
+          "type": "string",
+          "title": "Total Posts/Vacancies",
+          "description": "Number of positions available"
+        },
+        "category": {
+          "type": "string",
+          "title": "Category",
+          "description": "Job category (UPSC, SSC, Railway, etc.)"
+        },
+        "ageLimit": {
+          "type": "string",
+          "title": "Age Limit",
+          "description": "Age eligibility criteria"
+        },
+        "salary": {
+          "type": "string",
+          "title": "Salary/Pay Scale",
+          "description": "Salary range or pay scale"
+        },
+        "applicationFee": {
+          "type": "string",
+          "title": "Application Fee",
+          "description": "Application fee details"
+        },
+        "lastDate": {
+          "type": "string",
+          "title": "Last Date",
+          "description": "Application deadline"
+        },
+        "qualification": {
+          "type": "string",
+          "title": "Qualification",
+          "description": "Educational qualification required"
+        },
+        "url": {
+          "type": "string",
+          "title": "Job URL",
+          "description": "Direct link to job posting",
+          "format": "url"
+        },
+        "scrapedAt": {
+          "type": "string",
+          "title": "Scraped At",
+          "description": "Extraction timestamp",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
